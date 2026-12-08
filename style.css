@@ -1518,3 +1518,42 @@ body {
     height: 100%;
     border: none;
 }
+.secao-cta-projeto {
+    background-color: var(--amarelo-manteiga, #F3DE79);
+    padding: 80px 7%;
+    text-align: center;
+    border-top: 2px solid var(--escuro-editorial, #243129);
+    border-bottom: 2px solid var(--escuro-editorial, #243129);
+    margin: 0;
+}
+
+.conteudo-cta-projeto {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.conteudo-cta-projeto h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3.6vw, 40px);
+    color: var(--escuro-editorial, #243129);
+    margin-bottom: 14px;
+    line-height: 1.15;
+}
+
+.conteudo-cta-projeto p {
+    font-size: 16px;
+    color: var(--texto-suave, #59665E);
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.botoes-cta-projeto {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
