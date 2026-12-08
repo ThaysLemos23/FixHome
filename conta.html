@@ -63,51 +63,81 @@
             </p>
         </div>
 
-        <div class="caixa-conta" id="caixa-logado" hidden>
-            <div class="perfil-topo">
-                <div class="avatar-perfil" id="avatar-iniciais">?</div>
-                <div class="perfil-textos">
-                    <span class="pilula pilula-amarela" id="perfil-saudacao">Você está conectado</span>
-                    <h3 class="titulo-conta" id="logado-nome">Visitante</h3>
-                    <p class="email-conta" id="logado-email"></p>
-                </div>
-                <span class="selo-perfil" id="selo-perfil">Usuário</span>
-            </div>
+        <div class="caixa-conta painel-perfil" id="caixa-logado" hidden>
+            <aside class="menu-perfil">
+                <span class="menu-perfil-titulo">Minha conta</span>
+                <button type="button" class="menu-perfil-item ativo" data-secao="visao-geral">👤 Visão geral</button>
+                <button type="button" class="menu-perfil-item" data-secao="favoritos">★ Meus favoritos</button>
+                <button type="button" class="menu-perfil-item" data-secao="concluidos">✓ Reparos concluídos</button>
 
-            <div class="info-conta">
-                <div class="item-info">
-                    <strong id="info-favoritos">0</strong>
-                    <span>Tutoriais favoritados</span>
-                </div>
-                <div class="item-info">
-                    <strong id="info-avaliacoes">0</strong>
-                    <span>Avaliações feitas</span>
-                </div>
-                <div class="item-info">
-                    <strong id="info-concluidos">0</strong>
-                    <span>Reparos concluídos</span>
-                </div>
-            </div>
+                <span class="menu-perfil-titulo">Sessão</span>
+                <button type="button" class="menu-perfil-item menu-perfil-sair" id="btn-sair">⏻ Sair da conta</button>
+                <p class="msg-form" id="msg-sair" hidden></p>
+            </aside>
 
-            <div class="bloco-lista">
-                <h4 class="titulo-lista">★ Meus favoritos</h4>
-                <ul class="lista-perfil" id="lista-favoritos">
-                    <li class="item-vazio">Nenhum favorito ainda. Clique na estrela de um tutorial para salvar.</li>
-                </ul>
-            </div>
+            <div class="conteudo-perfil">
+                <section class="secao-perfil ativo" id="secao-visao-geral">
+                    <h3 class="titulo-secao-perfil">Visão geral</h3>
 
-            <div class="bloco-lista">
-                <h4 class="titulo-lista">✓ Reparos concluídos</h4>
-                <ul class="lista-perfil" id="lista-concluidos">
-                    <li class="item-vazio">Você ainda não concluiu nenhum reparo.</li>
-                </ul>
-            </div>
+                    <div class="cartao-perfil">
+                        <div class="banner-perfil">
+                            <span class="selo-perfil" id="selo-perfil">Usuário</span>
+                        </div>
+                        <div class="corpo-cartao-perfil">
+                            <div class="avatar-perfil" id="avatar-iniciais">?</div>
+                            <div class="perfil-textos">
+                                <span class="pilula pilula-amarela" id="perfil-saudacao">Você está conectado</span>
+                                <h3 class="titulo-conta" id="logado-nome">Visitante</h3>
+                                <p class="email-conta" id="logado-email"></p>
+                            </div>
+                        </div>
+                    </div>
 
-            <div class="acoes-conta">
-                <a href="tutoriais.html" class="btn-pilula btn-terracota">Explorar tutoriais</a>
-                <button type="button" id="btn-sair" class="btn-pilula btn-escuro">Sair da conta</button>
+                    <div class="info-conta">
+                        <div class="item-info">
+                            <strong id="info-favoritos">0</strong>
+                            <span>Tutoriais favoritados</span>
+                        </div>
+                        <div class="item-info">
+                            <strong id="info-avaliacoes">0</strong>
+                            <span>Avaliações feitas</span>
+                        </div>
+                        <div class="item-info">
+                            <strong id="info-concluidos">0</strong>
+                            <span>Reparos concluídos</span>
+                        </div>
+                    </div>
+
+                    <div class="acoes-conta">
+                        <a href="tutoriais.html" class="btn-pilula btn-terracota">Explorar tutoriais</a>
+                        <a href="index.html" class="btn-pilula btn-escuro">Tela de Início</a>
+                    </div>
+                </section>
+
+                <section class="secao-perfil" id="secao-favoritos">
+                    <h3 class="titulo-secao-perfil">★ Meus favoritos</h3>
+                    <div class="bloco-lista">
+                        <ul class="lista-perfil" id="lista-favoritos">
+                            <li class="item-vazio">Nenhum favorito ainda. Clique na estrela de um tutorial para salvar.</li>
+                        </ul>
+                    </div>
+                    <div class="acoes-conta">
+                        <a href="tutoriais.html" class="btn-pilula btn-terracota">Explorar tutoriais</a>
+                    </div>
+                </section>
+
+                <section class="secao-perfil" id="secao-concluidos">
+                    <h3 class="titulo-secao-perfil">✓ Reparos concluídos</h3>
+                    <div class="bloco-lista">
+                        <ul class="lista-perfil" id="lista-concluidos">
+                            <li class="item-vazio">Você ainda não concluiu nenhum reparo.</li>
+                        </ul>
+                    </div>
+                    <div class="acoes-conta">
+                        <a href="tutoriais.html" class="btn-pilula btn-terracota">Explorar tutoriais</a>
+                    </div>
+                </section>
             </div>
-            <p class="msg-form" id="msg-sair" hidden></p>
         </div>
     </main>
 

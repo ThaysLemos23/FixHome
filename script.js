@@ -38,7 +38,8 @@
                 "Reaperte as porcas com cuidado — sem excesso de força — e aplique fita Teflon nas rosca.",
                 "Abra o registro, deixe correr por alguns minutos e confira se o vazamento parou."
             ],
-            palavras: "pia vazamento agua sifao registro banheiro torneira"
+            palavras: "pia vazamento agua sifao registro banheiro torneira",
+            videoId: "RCm0JBBDJAI"
         },
         {
             id: 2,
@@ -57,51 +58,61 @@
                 "Recoloque a tampa, abra o registro e teste o acionamento da descarga.",
                 "Confira por alguns minutos se a água para de escorrer sozinha."
             ],
-            palavras: "descarga vaso tanque vazamento banheiro boia"
+            palavras: "descarga vaso tanque vazamento banheiro boia",
+            videoId: "DKMwSU3gpHA"
         },
         {
             id: 3,
             categoria: "banheiro",
             icone: "raio",
-            titulo: "Chuveiro só sai água fria",
-            descricao: "Na maioria dos casos a resistência do chuveiro queimou ou o disjuntor do chuveiro desarmou. Veja como testar com segurança.",
+            titulo: "Instalação de Chuveiro",
+            descricao: "Instalar um chuveiro novo no banheiro não precisa ser um bicho de 7 cabeças. Veja como testar com segurança.",
             tempo: "25 min",
             nivel: "Médio",
             alerta: "RISCO ELÉTRICO: desligue o disjuntor do chuveiro antes de qualquer inspeção e nunca toque nos contatos com as mãos molhadas.",
             ferramentas: ["Chave de fenda", "Multímetro (opcional)", "Pano seco"],
             passos: [
-                "Desligue o disjuntor do chuveiro no quadro elétrico.",
-                "Retire a tampa do chuveiro e observe a resistência: se estiver rompida ou com marcas de queimado, substitua-a.",
-                "Verifique se o disjuntor do chuveiro está posicionado corretamente no quadro.",
-                "Confira se a chave seletora (verão/inverno) está na posição correta.",
-                "Recoloque a tampa, religue o disjuntor e teste o aquecimento."
+                "O circuito do chuveiro deve ser desligado no disjuntor. A ausência de tensão precisa ser confirmada com instrumento adequado.",
+                "O profissional verifica a tubulação, a pressão da água e a compatibilidade da entrada do chuveiro.",
+                "A instalação mecânica deve seguir o manual do fabricante, respeitando o tipo de conexão e as instruções de vedação.",
+                "Um eletricista deve dimensionar os cabos, o disjuntor, o aterramento e os conectores conforme a potência e a tensão do aparelho e as normas aplicáveis.",
+                "Antes de energizar o aparelho, é necessário deixar a água circular para preencher a câmara interna. O profissional verifica vazamentos e realiza os testes elétricos de segurança."
             ],
-            palavras: "chuveiro frio resistencia agua quente banheiro disjuntor"
+            palavras: "chuveiro instalação como instalar colocar banheiro",
+            videoId: "NNbXrl4ZMzA"
         },
         {
             id: 4,
             categoria: "cozinha",
-            icone: "fogo",
-            titulo: "Boca do fogão entupida",
-            descricao: "Restos de comida e gordura bloqueiam os furinhos da boca do fogão. A limpeza evita chama fraca e gás acumulado.",
+            icone: "gotas",
+            titulo: "Desentupir Pia",
+            descricao: "Restos de alimentos, gordura e resíduos podem se acumular no encanamento e impedir a passagem da água. A limpeza ajuda a restabelecer o escoamento.",
             tempo: "20 min",
             nivel: "Fácil",
-            alerta: "Mantenha o registro de gás fechado durante toda a limpeza e não ligue o fogão até a boca secar por completo.",
-            ferramentas: ["Agente desengordurante", "Escova pequena ou palito", "Pano úmido", "Água morna"],
-            passos: [
-                "Feche o registro de gás e remova a boca do fogão.",
-                "Deixe a boca de molho em água morna com desengordurante por 15 minutos.",
-                "Escove suavemente os furinhos com a escova ou o palito para desobstruir.",
-                "Enxague, seque bem com o pano e recoloque a boca no lugar.",
-                "Abra o registro e teste a chama: ela deve estar azul e uniforme."
+            alerta: "Não misture produtos químicos, especialmente água sanitária com desentupidores ou outros produtos de limpeza. Utilize luvas durante o procedimento.",
+            ferramentas: [
+                "Luvas de proteção",
+                "Desentupidor de borracha",
+                "Recipiente ou balde",
+                "Pano velho",
+                "Água morna"
             ],
-            palavras: "fogao boca entupida cozinha gás chama limpeza"
+            passos: [
+                "Retire os restos de alimentos e a água acumulada na superfície da pia.",
+                "Coloque um balde embaixo do sifão para recolher a água e os resíduos.",
+                "Utilize o desentupidor de borracha sobre o ralo, garantindo que esteja bem vedado.",
+                "Faça movimentos firmes de pressão e sucção por alguns segundos.",
+                "Retire o desentupidor e verifique se a água voltou a escoar normalmente.",
+                "Se o entupimento continuar, pode ser necessário limpar o sifão, seguindo as orientações do fabricante ou solicitando ajuda especializada."
+            ],
+            palavras: "pia entupida desentupir cozinha ralo encanamento água gordura sifão",
+            videoId: "0B5PdX3LwOs"
         },
         {
             id: 5,
             categoria: "cozinha",
             icone: "alerta",
-            titulo: "Cheiro de gás no ambiente",
+            titulo: "Instalar fogão ",
             descricao: "Situação de atenção imediata. Siga a sequência de segurança abaixo e não tente improvisar reparos na tubulação.",
             tempo: "10 min",
             nivel: "Urgente",
@@ -114,13 +125,14 @@
                 "Se o cheiro persistir, saia do local e chame a concessionária de gás ou os bombeiros.",
                 "Só retorne ao ambiente quando o odor desaparecer por completo."
             ],
-            palavras: "gás cheiro vazamento fogao cozinha segurança emergencia"
+            palavras: "gás cheiro vazamento fogao cozinha segurança emergencia",
+            videoId: "xiBk0xe_1nI"
         },
         {
             id: 6,
             categoria: "cozinha",
             icone: "gotas",
-            titulo: "Torneira da cozinha pingando",
+            titulo: "Torneira do tanque pingando",
             descricao: "Gotas constantes na torneira indicam desgaste na vedação interna. A troca do cartucho resolve o problema.",
             tempo: "15 min",
             nivel: "Fácil",
@@ -133,7 +145,8 @@
                 "Instale o cartucho novo no mesmo alinhamento do antigo.",
                 "Recoloque tudo, abra o registro e teste o fechamento da água."
             ],
-            palavras: "torneira pia pingando cozinha vazamento cartucho"
+            palavras: "torneira pia pingando cozinha vazamento cartucho",
+            videoId: "cTGdQefZoEw"
         },
         {
             id: 7,
@@ -152,26 +165,34 @@
                 "Religue os aparelhos um a um para descobrir qual deles causa a desarmamento.",
                 "Se o disjuntor desarmar mesmo sem aparelhos, chame um eletricista — o defeito é no circuito."
             ],
-            palavras: "disjuntor quadro luz elétrica curto energia"
+            palavras: "disjuntor quadro luz elétrica curto energia",
+            videoId: "hIbqE44ytkk"
         },
         {
             id: 8,
             categoria: "geral",
             icone: "sol",
-            titulo: "Lâmpada pisca ao acender",
-            descricao: "Lâmpada piscando costuma ser contato folgado no soquete ou lâmpada com defeito. Confira os passos com segurança.",
-            tempo: "15 min",
+            titulo: "Trocar Lâmpada",
+            descricao: "Lâmpadas queimadas ou com defeito podem deixar o ambiente sem iluminação. A substituição correta restabelece a iluminação e garante um uso adequado.",
+            tempo: "5 min",
             nivel: "Fácil",
-            alerta: "Desligue o interruptor e, se possível, o disjuntor do ambiente antes de mexer no soquete.",
-            ferramentas: ["Chave de fenda isolada", "Lâmpada nova"],
-            passos: [
-                "Desligue o interruptor e verifique se a lâmpada está realmente fria.",
-                "Retire a lâmpada e confira se os contatos do soquete estão limpos e bem posicionados.",
-                "Aperte levemente os contatos internos do soquete com a chave de fenda isolada.",
-                "Troque a lâmpada por uma nova para descartar defeito da lâmpada antiga.",
-                "Ligue o interruptor e teste. Se piscar ainda assim, revise a instalação com um eletricista."
+            alerta: "Desligue o interruptor e o disjuntor do circuito antes de começar. Aguarde a lâmpada esfriar completamente. Nunca toque em fios ou partes elétricas expostas.",
+            ferramentas: [
+                "Lâmpada nova compatível com o soquete",
+                "Escada firme, se necessário",
+                "Luvas de proteção"
             ],
-            palavras: "lampada pisca luz soquete interruptor elétrica"
+            passos: [
+                "Desligue o interruptor e o disjuntor responsável pelo circuito da lâmpada.",
+                "Aguarde alguns minutos até que a lâmpada antiga esfrie completamente.",
+                "Utilize uma escada firme para alcançar a luminária, se necessário.",
+                "Retire cuidadosamente a lâmpada antiga, girando-a no sentido anti-horário.",
+                "Confira se a lâmpada nova possui o mesmo tipo de soquete e tensão compatível com a instalação.",
+                "Encaixe a lâmpada nova girando suavemente no sentido horário, sem apertar excessivamente.",
+                "Afaste-se da luminária e religue o disjuntor e o interruptor para verificar o funcionamento."
+            ],
+            palavras: "trocar lampada luz iluminação eletrica soquete lâmpada queimada",
+            videoId: "kkDqTnl3IOQ"
         }
     ];
 
@@ -190,7 +211,7 @@
     function salvarConcluidos(conjunto) {
         try {
             localStorage.setItem("fixhome_concluidos", JSON.stringify(Array.from(conjunto)));
-        } catch (e) { /* armazenamento indisponível */ }
+        } catch (e) {}
     }
 
     const concluidos = carregarConcluidos();
@@ -221,7 +242,6 @@
         const caixaLogado = document.getElementById("caixa-logado");
         if (!caixaLogin || !caixaLogado) return;
 
-        /* Título da página acompanha o estado */
         const titulos = document.querySelector(".cabecalho-secao h2");
         const subtitulos = document.querySelector(".cabecalho-secao p");
         if (usuarioAtual) {
@@ -253,7 +273,6 @@
         nomeEl.textContent = nomeCompleto;
         emailEl.textContent = usuarioAtual.email;
 
-        /* Avatar com as iniciais + saudação */
         const iniciais = nomeCompleto
             .trim().split(/\s+/)
             .slice(0, 2)
@@ -264,7 +283,6 @@
         const saudacao = document.getElementById("perfil-saudacao");
         if (saudacao) saudacao.textContent = "Olá, " + primeiroNome() + "!";
 
-        /* Selo de perfil (usuário / administrador) */
         const selo = document.getElementById("selo-perfil");
         const infoPerfil = document.getElementById("info-perfil");
 
@@ -288,7 +306,6 @@
             }
             if (infoPerfil) infoPerfil.textContent = eAdmin ? "Administrador" : "Usuário";
 
-            /* Lista de favoritos */
             const listaFav = document.getElementById("lista-favoritos");
             if (listaFav) {
                 if (favCount === 0) {
@@ -303,9 +320,8 @@
                         }).join("");
                 }
             }
-        } catch (e) { /* painel segue com os valores padrão */ }
+        } catch (e) {}
 
-        /* Reparos concluídos (salvos no navegador) */
         const listaConc = document.getElementById("lista-concluidos");
         const infoConc = document.getElementById("info-concluidos");
         if (listaConc && infoConc) {
@@ -334,15 +350,17 @@
         if (grade) recarregarPreferencias();
     }
 
-    sb.auth.getSession().then(function (r) {
-        definirUsuario(r.data ? r.data.session : null);
-        if (grade) recarregarPreferencias();
-    });
+    if (typeof sb !== "undefined") {
+        sb.auth.getSession().then(function (r) {
+            definirUsuario(r.data ? r.data.session : null);
+            if (grade) recarregarPreferencias();
+        });
 
-    sb.auth.onAuthStateChange(function (evento, sessao) {
-        definirUsuario(sessao);
-        aoMudarSessao();
-    });
+        sb.auth.onAuthStateChange(function (evento, sessao) {
+            definirUsuario(sessao);
+            aoMudarSessao();
+        });
+    }
 
     function definirUsuario(sessao) {
         usuarioAtual = sessao ? sessao.user : null;
@@ -432,10 +450,20 @@
         });
     }
 
-    /* ---------------------------------------------------------------
-       TELA DE INTRODUÇÃO (index.html / projeto.html):
-       a busca leva para a tela de tutoriais já filtrada
-    --------------------------------------------------------------- */
+    document.querySelectorAll(".menu-perfil-item[data-secao]").forEach(function (item) {
+        item.addEventListener("click", function () {
+            document.querySelectorAll(".menu-perfil-item[data-secao]").forEach(function (i) {
+                i.classList.remove("ativo");
+            });
+            document.querySelectorAll(".secao-perfil").forEach(function (s) {
+                s.classList.remove("ativo");
+            });
+            item.classList.add("ativo");
+            const alvo = document.getElementById("secao-" + item.dataset.secao);
+            if (alvo) alvo.classList.add("ativo");
+        });
+    });
+
     if (!grade) {
         function irParaTutoriais(termo) {
             window.location.href = termo
@@ -464,9 +492,6 @@
         return;
     }
 
-    /* ---------------------------------------------------------------
-       TELA DE TUTORIAIS (tutoriais.html)
-    --------------------------------------------------------------- */
     const semResultados = document.getElementById("sem-resultados");
     const btnLimpar = document.getElementById("btn-limpar-busca");
     const modal = document.getElementById("modal-tutorial");
@@ -544,6 +569,19 @@
         const t = TUTORIAIS.find(function (item) { return item.id === id; });
         if (!t) return;
 
+        const blocoVideo = document.getElementById("bloco-video");
+        const iframeVideo = document.getElementById("modal-video-iframe");
+
+        if (blocoVideo && iframeVideo) {
+            if (t.videoId && t.videoId.trim() !== "") {
+                iframeVideo.src = "https://www.youtube.com/embed/" + t.videoId.trim() + "?rel=0";
+                blocoVideo.style.display = "block";
+            } else {
+                iframeVideo.src = "";
+                blocoVideo.style.display = "none";
+            }
+        }
+
         const pillCategoria = document.getElementById("modal-categoria");
         pillCategoria.className = PILULA_CATEGORIA[t.categoria];
         pillCategoria.textContent = ROTULO_CATEGORIA[t.categoria];
@@ -583,10 +621,14 @@
     }
 
     function fecharModal() {
+        const iframeVideo = document.getElementById("modal-video-iframe");
+        if (iframeVideo) {
+            iframeVideo.src = "";
+        }
+
         modal.classList.remove("aberto");
         modal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
-        modalAtual = null;
     }
 
     btnBuscar.addEventListener("click", realizarBusca);
@@ -644,9 +686,6 @@
         renderizar();
     });
 
-    /* ---------------------------------------------------------------
-       FAVORITOS (RF07/RF08) — exigem login
-    --------------------------------------------------------------- */
     async function alternarFavorito(id) {
         if (!usuarioAtual) {
             window.location.href = "conta.html";
@@ -677,9 +716,6 @@
         }
     });
 
-    /* ---------------------------------------------------------------
-       AVALIAÇÃO POR ESTRELAS (RF09 / RN05)
-    --------------------------------------------------------------- */
     async function avaliar(id, nota) {
         if (!usuarioAtual) {
             window.location.href = "conta.html";
@@ -731,24 +767,26 @@
     });
 
     const btnSohFavoritos = document.getElementById("btn-soh-favoritos");
-    btnSohFavoritos.addEventListener("click", function () {
-        if (!usuarioAtual) {
-            window.location.href = "conta.html";
-            return;
-        }
-        estado.sohFavoritos = !estado.sohFavoritos;
-        this.classList.toggle("ativo", estado.sohFavoritos);
-        if (estado.sohFavoritos) {
-            aplicarCategoria("todos");
-            this.classList.add("ativo");
-        }
-        renderizar();
-    });
+    if (btnSohFavoritos) {
+        btnSohFavoritos.addEventListener("click", function () {
+            if (!usuarioAtual) {
+                window.location.href = "conta.html";
+                return;
+            }
+            estado.sohFavoritos = !estado.sohFavoritos;
+            this.classList.toggle("ativo", estado.sohFavoritos);
+            if (estado.sohFavoritos) {
+                aplicarCategoria("todos");
+                this.classList.add("ativo");
+            }
+            renderizar();
+        });
+    }
 
-    /* Carrega favoritos e médias de notas do banco */
     async function carregarFavoritosENotas() {
         favoritos.clear();
         Object.keys(notas).forEach(function (k) { delete notas[k]; });
+        if (typeof sb === "undefined") return;
 
         const promessas = [];
 
@@ -788,7 +826,6 @@
         await Promise.all(promessas);
     }
 
-    /* Busca e categoria vindas da URL (tutoriais.html?busca=pia) */
     const params = new URLSearchParams(window.location.search);
     const buscaUrl = params.get("busca");
     const categoriaUrl = params.get("categoria");
@@ -802,9 +839,10 @@
     }
 
     async function carregarDoBanco() {
+        if (typeof sb === "undefined") return false;
         try {
             const resultado = await sb.from('tutoriais')
-                .select('id, titulo, descricao, dificuldade, tempo, alerta, icone, palavras_chave, categorias(chave), etapas(numero,texto), ferramentas(nome,ordem)')
+                .select('id, titulo, descricao, dificuldade, tempo, alerta, icone, palavras_chave, video_id, categorias(chave), etapas(numero,texto), ferramentas(nome,ordem)')
                 .eq('status', 'publicado')
                 .order('id');
 
@@ -825,6 +863,7 @@
                     alerta: t.alerta,
                     icone: t.icone,
                     palavras: t.palavras_chave,
+                    videoId: t.video_id || "",
                     ferramentas: t.ferramentas
                         .slice()
                         .sort(function (a, b) { return a.ordem - b.ordem; })
@@ -849,4 +888,3 @@
         if (btnSohFav) btnSohFav.hidden = !usuarioAtual;
     });
 })();
-
