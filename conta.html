@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta — FixHome</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topo-site">
+        <a href="index.html" class="marca">
+            <span class="marca-icone" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+            </span>
+            <span class="marca-texto">FixHome</span>
+        </a>
+
+        <nav class="menu-principal">
+            <ul>
+                <li><a href="index.html">Tela de Início</a></li>
+                <li><a href="tutoriais.html">Tutoriais</a></li>
+                <li><a href="index.html#como-funciona">Como Funciona</a></li>
+                <li><a href="projeto.html">O Projeto</a></li>
+                <li><a href="conta.html" id="link-conta">Entrar</a></li>
+            </ul>
+        </nav>
+
+        <a href="tutoriais.html" class="btn-pilula btn-escuro">Ver Tutoriais</a>
+    </header>
+
+    <main class="secao-conta">
+        <div class="cabecalho-secao">
+            <span class="pilula pilula-menta">Área do Usuário</span>
+            <h2>Entre na sua conta</h2>
+            <p>Com uma conta grátis você avalia os tutoriais, marca favoritos e acompanha seu histórico de consertos.</p>
+        </div>
+
+        <div class="caixa-conta" id="caixa-login">
+            <form id="form-entrar" class="form-conta">
+                <label class="campo-form">
+                    <span>E-mail</span>
+                    <input type="email" id="entrar-email" placeholder="voce@email.com" required autocomplete="email">
+                </label>
+                <label class="campo-form">
+                    <span>Senha</span>
+                    <input type="password" id="entrar-senha" placeholder="Sua senha" required autocomplete="current-password">
+                </label>
+                <button type="submit" class="btn-pilula btn-verde-completo">Entrar na minha conta</button>
+                <p class="msg-form" id="msg-entrar" hidden></p>
+            </form>
+
+            <p class="link-trocar-tela">
+                Ainda não tem conta?
+                <a href="criarconta.html" id="link-criar-conta">Criar conta grátis</a>
+            </p>
+        </div>
+
+        <div class="caixa-conta" id="caixa-logado" hidden>
+            <div class="perfil-topo">
+                <div class="avatar-perfil" id="avatar-iniciais">?</div>
+                <div class="perfil-textos">
+                    <span class="pilula pilula-amarela" id="perfil-saudacao">Você está conectado</span>
+                    <h3 class="titulo-conta" id="logado-nome">Visitante</h3>
+                    <p class="email-conta" id="logado-email"></p>
+                </div>
+                <span class="selo-perfil" id="selo-perfil">Usuário</span>
+            </div>
+
+            <div class="info-conta">
+                <div class="item-info">
+                    <strong id="info-favoritos">0</strong>
+                    <span>Tutoriais favoritados</span>
+                </div>
+                <div class="item-info">
+                    <strong id="info-avaliacoes">0</strong>
+                    <span>Avaliações feitas</span>
+                </div>
+                <div class="item-info">
+                    <strong id="info-concluidos">0</strong>
+                    <span>Reparos concluídos</span>
+                </div>
+            </div>
+
+            <div class="bloco-lista">
+                <h4 class="titulo-lista">★ Meus favoritos</h4>
+                <ul class="lista-perfil" id="lista-favoritos">
+                    <li class="item-vazio">Nenhum favorito ainda. Clique na estrela de um tutorial para salvar.</li>
+                </ul>
+            </div>
+
+            <div class="bloco-lista">
+                <h4 class="titulo-lista">✓ Reparos concluídos</h4>
+                <ul class="lista-perfil" id="lista-concluidos">
+                    <li class="item-vazio">Você ainda não concluiu nenhum reparo.</li>
+                </ul>
+            </div>
+
+            <div class="acoes-conta">
+                <a href="tutoriais.html" class="btn-pilula btn-terracota">Explorar tutoriais</a>
+                <button type="button" id="btn-sair" class="btn-pilula btn-escuro">Sair da conta</button>
+            </div>
+            <p class="msg-form" id="msg-sair" hidden></p>
+        </div>
+    </main>
+
+    <footer class="rodape-site">
+        <div class="rodape-topo">
+            <span class="marca-texto">FixHome</span>
+            <p>Tutoriais didáticos de manutenção e reparos domésticos.</p>
+        </div>
+        <div class="rodape-base">
+            <span>Projeto desenvolvido em equipe • HTML, CSS & JavaScript</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -49,7 +49,7 @@
             tempo: "20 min",
             nivel: "Fácil",
             alerta: "Feche o registro de água do tanque antes de abrir a tampa interna.",
-            ferramentas: ["Chave de fenda", "Balde", "Rag"],
+            ferramentas: ["Chave de fenda", "Balde", "Pano"],
             passos: [
                 "Feche o registro de água do tanque de descarga.",
                 "Abra a tampa do tanque e verifique se a boia está regulada na altura correta.",
@@ -87,7 +87,7 @@
             tempo: "20 min",
             nivel: "Fácil",
             alerta: "Mantenha o registro de gás fechado durante toda a limpeza e não ligue o fogão até a boca secar por completo.",
-            ferramentas: ["Agente desengordurante", "Escova pequena ou palito", "Pano úmido", "Agua morna"],
+            ferramentas: ["Agente desengordurante", "Escova pequena ou palito", "Pano úmido", "Água morna"],
             passos: [
                 "Feche o registro de gás e remova a boca do fogão.",
                 "Deixe a boca de molho em água morna com desengordurante por 15 minutos.",
@@ -121,7 +121,7 @@
             categoria: "cozinha",
             icone: "gotas",
             titulo: "Torneira da cozinha pingando",
-            descricao: "Gotas constantes na torneira indicam desgaste na vedação interna. A troca da cartucho resolve o problema.",
+            descricao: "Gotas constantes na torneira indicam desgaste na vedação interna. A troca do cartucho resolve o problema.",
             tempo: "15 min",
             nivel: "Fácil",
             alerta: "Feche o registro de água antes de desmontar a torneira.",
@@ -175,16 +175,6 @@
         }
     ];
 
-    const estado = { categoria: "todos", termo: "" };
-
-    const grade = document.getElementById("grade-tutoriais");
-    const semResultados = document.getElementById("sem-resultados");
-    const campoBusca = document.getElementById("campo-busca");
-    const btnBuscar = document.getElementById("btn-buscar");
-    const btnLimpar = document.getElementById("btn-limpar-busca");
-    const modal = document.getElementById("modal-tutorial");
-    const btnFecharModal = document.getElementById("btn-fechar-modal");
-
     function normalizar(texto) {
         return (texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     }
@@ -204,12 +194,304 @@
     }
 
     const concluidos = carregarConcluidos();
+    const grade = document.getElementById("grade-tutoriais");
+    const campoBusca = document.getElementById("campo-busca");
+    const btnBuscar = document.getElementById("btn-buscar");
+
+    const favoritos = new Set();
+    const notas = {};
+    let usuarioAtual = null;
+    let modalAtual = null;
+
+    const linkConta = document.getElementById("link-conta");
+
+    function primeiroNome() {
+        const meta = (usuarioAtual && usuarioAtual.user_metadata) || {};
+        const nome = meta.nome || (usuarioAtual ? String(usuarioAtual.email).split("@")[0] : "");
+        return nome.split(" ")[0] || "Conta";
+    }
+
+    function atualizarMenuConta() {
+        if (!linkConta) return;
+        linkConta.textContent = usuarioAtual ? "Olá, " + primeiroNome() : "Entrar";
+    }
+
+    function atualizarPainelConta() {
+        const caixaLogin = document.getElementById("caixa-login");
+        const caixaLogado = document.getElementById("caixa-logado");
+        if (!caixaLogin || !caixaLogado) return;
+
+        /* Título da página acompanha o estado */
+        const titulos = document.querySelector(".cabecalho-secao h2");
+        const subtitulos = document.querySelector(".cabecalho-secao p");
+        if (usuarioAtual) {
+            if (titulos) titulos.textContent = "Seu perfil FixHome";
+            if (subtitulos) subtitulos.textContent = "Aqui ficam seus favoritos, avaliações e reparos concluídos em um só lugar.";
+        } else {
+            if (titulos) titulos.textContent = "Entre na sua conta";
+            if (subtitulos) subtitulos.textContent = "Com uma conta grátis você avalia os tutoriais, marca favoritos e acompanha seu histórico de consertos.";
+        }
+
+        if (usuarioAtual) {
+            caixaLogin.hidden = true;
+            caixaLogado.hidden = false;
+            preencherPainelConta();
+        } else {
+            caixaLogin.hidden = false;
+            caixaLogado.hidden = true;
+        }
+    }
+
+    async function preencherPainelConta() {
+        if (!usuarioAtual) return;
+        const nomeEl = document.getElementById("logado-nome");
+        const emailEl = document.getElementById("logado-email");
+        if (!nomeEl || !emailEl) return;
+
+        const meta = usuarioAtual.user_metadata || {};
+        const nomeCompleto = meta.nome || primeiroNome();
+        nomeEl.textContent = nomeCompleto;
+        emailEl.textContent = usuarioAtual.email;
+
+        /* Avatar com as iniciais + saudação */
+        const iniciais = nomeCompleto
+            .trim().split(/\s+/)
+            .slice(0, 2)
+            .map(function (p) { return p.charAt(0).toUpperCase(); })
+            .join("");
+        const avatar = document.getElementById("avatar-iniciais");
+        if (avatar) avatar.textContent = iniciais || "?";
+        const saudacao = document.getElementById("perfil-saudacao");
+        if (saudacao) saudacao.textContent = "Olá, " + primeiroNome() + "!";
+
+        /* Selo de perfil (usuário / administrador) */
+        const selo = document.getElementById("selo-perfil");
+        const infoPerfil = document.getElementById("info-perfil");
+
+        try {
+            const resultados = await Promise.all([
+                sb.from("favoritos").select("tutorial_id, tutoriais(titulo)", { count: "exact" }).eq("usuario_id", usuarioAtual.id),
+                sb.from("avaliacoes").select("id", { count: "exact", head: true }).eq("usuario_id", usuarioAtual.id),
+                sb.from("perfis").select("perfil").eq("id", usuarioAtual.id).maybeSingle()
+            ]);
+
+            const favResultado = resultados[0];
+            const favCount = favResultado.count || 0;
+            document.getElementById("info-favoritos").textContent = favCount;
+            document.getElementById("info-avaliacoes").textContent = resultados[1].count || 0;
+
+            const perfil = resultados[2].data && resultados[2].data.perfil;
+            const eAdmin = perfil === "admin";
+            if (selo) {
+                selo.textContent = eAdmin ? "Administrador" : "Usuário";
+                selo.classList.toggle("admin", eAdmin);
+            }
+            if (infoPerfil) infoPerfil.textContent = eAdmin ? "Administrador" : "Usuário";
+
+            /* Lista de favoritos */
+            const listaFav = document.getElementById("lista-favoritos");
+            if (listaFav) {
+                if (favCount === 0) {
+                    listaFav.innerHTML = '<li class="item-vazio">Nenhum favorito ainda. Clique na estrela de um tutorial para salvar.</li>';
+                } else {
+                    listaFav.innerHTML = favResultado.data
+                        .filter(function (f) { return f.tutoriais; })
+                        .map(function (f) {
+                            return '<li><a href="tutoriais.html?busca=' + encodeURIComponent(f.tutoriais.titulo) + '">' +
+                                '<span>' + f.tutoriais.titulo + "</span>" +
+                                '<span class="seta-lista">Abrir →</span></a></li>';
+                        }).join("");
+                }
+            }
+        } catch (e) { /* painel segue com os valores padrão */ }
+
+        /* Reparos concluídos (salvos no navegador) */
+        const listaConc = document.getElementById("lista-concluidos");
+        const infoConc = document.getElementById("info-concluidos");
+        if (listaConc && infoConc) {
+            const concluidosSalvos = carregarConcluidos();
+            infoConc.textContent = concluidosSalvos.size;
+            if (concluidosSalvos.size === 0) {
+                listaConc.innerHTML = '<li class="item-vazio">Você ainda não concluiu nenhum reparo.</li>';
+            } else {
+                listaConc.innerHTML = TUTORIAIS
+                    .filter(function (t) { return concluidosSalvos.has(t.id); })
+                    .map(function (t) {
+                        return '<li><a href="tutoriais.html?busca=' + encodeURIComponent(t.titulo) + '">' +
+                            '<span>' + t.titulo + "</span>" +
+                            '<span class="seta-lista">Rever →</span></a></li>';
+                    }).join("");
+                if (!listaConc.innerHTML) {
+                    listaConc.innerHTML = '<li class="item-vazio">Você ainda não concluiu nenhum reparo.</li>';
+                }
+            }
+        }
+    }
+
+    function aoMudarSessao() {
+        atualizarMenuConta();
+        atualizarPainelConta();
+        if (grade) recarregarPreferencias();
+    }
+
+    sb.auth.getSession().then(function (r) {
+        definirUsuario(r.data ? r.data.session : null);
+        if (grade) recarregarPreferencias();
+    });
+
+    sb.auth.onAuthStateChange(function (evento, sessao) {
+        definirUsuario(sessao);
+        aoMudarSessao();
+    });
+
+    function definirUsuario(sessao) {
+        usuarioAtual = sessao ? sessao.user : null;
+    }
+
+    function recarregarPreferencias() {
+        if (!grade) return;
+        carregarFavoritosENotas().then(function () {
+            renderizar();
+            if (modalAtual) atualizarAvaliacaoModal();
+            const btnSohFav = document.getElementById("btn-soh-favoritos");
+            if (btnSohFav) btnSohFav.hidden = !usuarioAtual;
+        });
+    }
+
+    const formEntrar = document.getElementById("form-entrar");
+    const formCadastrar = document.getElementById("form-cadastrar");
+
+    function mostrarMsg(el, texto, tipo) {
+        if (!el) return;
+        el.textContent = texto;
+        el.className = "msg-form " + (tipo || "erro");
+        el.hidden = false;
+    }
+
+    function traduzirErro(erro) {
+        const m = String((erro && erro.message) || erro || "");
+        if (/Invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
+        if (/User already registered/i.test(m)) return "Este e-mail já está cadastrado. Use a tela de Entrar.";
+        if (/Password should be at least/i.test(m)) return "A senha precisa de pelo menos 6 caracteres.";
+        if (/Email not confirmed/i.test(m)) return "Confirme seu e-mail antes de entrar.";
+        if (/Unable to validate email/i.test(m)) return "Informe um e-mail válido.";
+        return m || "Algo deu errado. Tente novamente.";
+    }
+
+    if (formEntrar) {
+        formEntrar.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const msg = document.getElementById("msg-entrar");
+            msg.hidden = true;
+            const botao = formEntrar.querySelector("button[type=submit]");
+            botao.disabled = true;
+            const r = await sb.auth.signInWithPassword({
+                email: document.getElementById("entrar-email").value.trim(),
+                password: document.getElementById("entrar-senha").value
+            });
+            botao.disabled = false;
+            if (r.error) {
+                mostrarMsg(msg, traduzirErro(r.error));
+            } else {
+                mostrarMsg(msg, "Login realizado! Voltando para a tela de início...", "ok");
+                setTimeout(function () { window.location.href = "index.html"; }, 900);
+            }
+        });
+    }
+
+    if (formCadastrar) {
+        formCadastrar.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const msg = document.getElementById("msg-cadastrar");
+            msg.hidden = true;
+            const botao = formCadastrar.querySelector("button[type=submit]");
+            botao.disabled = true;
+            const r = await sb.auth.signUp({
+                email: document.getElementById("cad-email").value.trim(),
+                password: document.getElementById("cad-senha").value,
+                options: { data: { nome: document.getElementById("cad-nome").value.trim() } }
+            });
+            botao.disabled = false;
+            if (r.error) {
+                mostrarMsg(msg, traduzirErro(r.error));
+            } else if (!r.data.session) {
+                mostrarMsg(msg, "Conta criada! Confirme seu e-mail e volte para a tela de início.", "ok");
+                setTimeout(function () { window.location.href = "index.html"; }, 1800);
+            } else {
+                mostrarMsg(msg, "Conta criada! Voltando para a tela de início...", "ok");
+                setTimeout(function () { window.location.href = "index.html"; }, 900);
+            }
+        });
+    }
+
+    const btnSair = document.getElementById("btn-sair");
+    if (btnSair) {
+        btnSair.addEventListener("click", async function () {
+            await sb.auth.signOut();
+            mostrarMsg(document.getElementById("msg-sair"), "Você saiu da sua conta.", "ok");
+        });
+    }
+
+    /* ---------------------------------------------------------------
+       TELA DE INTRODUÇÃO (index.html / projeto.html):
+       a busca leva para a tela de tutoriais já filtrada
+    --------------------------------------------------------------- */
+    if (!grade) {
+        function irParaTutoriais(termo) {
+            window.location.href = termo
+                ? "tutoriais.html?busca=" + encodeURIComponent(termo)
+                : "tutoriais.html";
+        }
+
+        if (btnBuscar && campoBusca) {
+            btnBuscar.addEventListener("click", function () {
+                irParaTutoriais(campoBusca.value.trim());
+            });
+            campoBusca.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    irParaTutoriais(campoBusca.value.trim());
+                }
+            });
+        }
+
+        document.querySelectorAll(".tag-atalho").forEach(function (tag) {
+            tag.addEventListener("click", function () {
+                irParaTutoriais(tag.dataset.termo);
+            });
+        });
+
+        return;
+    }
+
+    /* ---------------------------------------------------------------
+       TELA DE TUTORIAIS (tutoriais.html)
+    --------------------------------------------------------------- */
+    const semResultados = document.getElementById("sem-resultados");
+    const btnLimpar = document.getElementById("btn-limpar-busca");
+    const modal = document.getElementById("modal-tutorial");
+    const btnFecharModal = document.getElementById("btn-fechar-modal");
+
+    const estado = { categoria: "todos", termo: "", sohFavoritos: false };
+
+    function aplicarCategoria(cat) {
+        estado.categoria = cat;
+        document.querySelectorAll(".btn-filtro[data-categoria]").forEach(function (b) {
+            b.classList.toggle("ativo", b.dataset.categoria === cat);
+        });
+        if (cat !== "todos") {
+            estado.sohFavoritos = false;
+            const btnSohFav = document.getElementById("btn-soh-favoritos");
+            if (btnSohFav) btnSohFav.classList.remove("ativo");
+        }
+    }
 
     function filtrar() {
         const termo = normalizar(estado.termo);
         return TUTORIAIS.filter(function (t) {
             const passaCategoria = estado.categoria === "todos" || t.categoria === estado.categoria;
             if (!passaCategoria) return false;
+            if (estado.sohFavoritos && !favoritos.has(t.id)) return false;
             if (!termo) return true;
             const alvo = normalizar(t.titulo + " " + t.descricao + " " + t.palavras + " " + ROTULO_CATEGORIA[t.categoria]);
             return alvo.indexOf(termo) !== -1;
@@ -218,10 +500,15 @@
 
     function montarCard(t) {
         const concluido = concluidos.has(t.id);
+        const favoritado = favoritos.has(t.id);
+        const infoNota = notas[t.id];
         return (
             '<article class="card-tutorial">' +
                 '<div class="card-topo">' +
-                    '<div class="card-icone" style="background-color:' + FUNDO_ICONE[t.categoria] + '">' + svg(t.icone, 22) + "</div>" +
+                    '<div class="card-topo-esquerda">' +
+                        '<div class="card-icone" style="background-color:' + FUNDO_ICONE[t.categoria] + '">' + svg(t.icone, 22) + "</div>" +
+                        '<button type="button" class="btn-favorito' + (favoritado ? " ativo" : "") + '" data-fav="' + t.id + '" aria-label="Favoritar tutorial" title="Favoritar">' + (favoritado ? "★" : "☆") + "</button>" +
+                    "</div>" +
                     '<span class="card-tag-comodo">' + ROTULO_CATEGORIA[t.categoria] + "</span>" +
                 "</div>" +
                 "<h3>" + t.titulo + "</h3>" +
@@ -229,6 +516,7 @@
                 '<div class="card-infos">' +
                     "<span>" + svg("relogio", 15) + t.tempo + "</span>" +
                     "<span>" + svg("nivel", 15) + "Nível: " + t.nivel + "</span>" +
+                    (infoNota ? '<span class="nota-card"><span class="estrela-mini">★</span>' + infoNota.media.toFixed(1) + " (" + infoNota.total + ")</span>" : "") +
                     (concluido ? '<span style="color:#4A7C6F">' + svg("chave", 15) + "Concluído</span>" : "") +
                 "</div>" +
                 '<button type="button" class="btn-abrir-guia" data-id="' + t.id + '">' + (concluido ? "Rever roteiro" : "Abrir roteiro") + "</button>" +
@@ -247,17 +535,9 @@
         }
     }
 
-    function rolarParaGuias() {
-        const alvo = document.getElementById("guias");
-        if (alvo && alvo.scrollIntoView) {
-            alvo.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    }
-
     function realizarBusca() {
         estado.termo = campoBusca.value.trim();
         renderizar();
-        rolarParaGuias();
     }
 
     function abrirModal(id) {
@@ -293,6 +573,9 @@
             btnConcluir.style.opacity = "1";
         }
 
+        modalAtual = t.id;
+        atualizarAvaliacaoModal();
+
         modal.classList.add("aberto");
         modal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
@@ -303,6 +586,7 @@
         modal.classList.remove("aberto");
         modal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+        modalAtual = null;
     }
 
     btnBuscar.addEventListener("click", realizarBusca);
@@ -323,9 +607,7 @@
 
     document.querySelectorAll(".btn-filtro").forEach(function (btn) {
         btn.addEventListener("click", function () {
-            document.querySelectorAll(".btn-filtro").forEach(function (b) { b.classList.remove("ativo"); });
-            btn.classList.add("ativo");
-            estado.categoria = btn.dataset.categoria;
+            aplicarCategoria(btn.dataset.categoria);
             renderizar();
         });
     });
@@ -338,10 +620,7 @@
     btnLimpar.addEventListener("click", function () {
         campoBusca.value = "";
         estado.termo = "";
-        estado.categoria = "todos";
-        document.querySelectorAll(".btn-filtro").forEach(function (b) {
-            b.classList.toggle("ativo", b.dataset.categoria === "todos");
-        });
+        aplicarCategoria("todos");
         renderizar();
     });
 
@@ -365,5 +644,209 @@
         renderizar();
     });
 
-    renderizar();
+    /* ---------------------------------------------------------------
+       FAVORITOS (RF07/RF08) — exigem login
+    --------------------------------------------------------------- */
+    async function alternarFavorito(id) {
+        if (!usuarioAtual) {
+            window.location.href = "conta.html";
+            return;
+        }
+        if (favoritos.has(id)) {
+            favoritos.delete(id);
+            renderizar();
+            const r = await sb.from("favoritos").delete()
+                .eq("usuario_id", usuarioAtual.id).eq("tutorial_id", id);
+            if (r.error) { favoritos.add(id); renderizar(); }
+        } else {
+            favoritos.add(id);
+            renderizar();
+            const r = await sb.from("favoritos").insert({ usuario_id: usuarioAtual.id, tutorial_id: id });
+            if (r.error) { favoritos.delete(id); renderizar(); }
+        }
+        if (modalAtual === id) atualizarAvaliacaoModal();
+        const btnSohFav = document.getElementById("btn-soh-favoritos");
+        if (btnSohFav && btnSohFav.classList.contains("ativo")) renderizar();
+    }
+
+    grade.addEventListener("click", function (e) {
+        const btnFav = e.target.closest(".btn-favorito");
+        if (btnFav) {
+            e.stopPropagation();
+            alternarFavorito(Number(btnFav.dataset.fav));
+        }
+    });
+
+    /* ---------------------------------------------------------------
+       AVALIAÇÃO POR ESTRELAS (RF09 / RN05)
+    --------------------------------------------------------------- */
+    async function avaliar(id, nota) {
+        if (!usuarioAtual) {
+            window.location.href = "conta.html";
+            return;
+        }
+        const r = await sb.from("avaliacoes").upsert(
+            { usuario_id: usuarioAtual.id, tutorial_id: id, nota: nota },
+            { onConflict: "usuario_id,tutorial_id" }
+        );
+        if (r.error) return;
+        await carregarFavoritosENotas();
+        renderizar();
+        atualizarAvaliacaoModal();
+    }
+
+    function atualizarAvaliacaoModal() {
+        const id = modalAtual;
+        if (!id) return;
+        const btnFav = document.getElementById("btn-fav-modal");
+        const favoritado = favoritos.has(id);
+        btnFav.classList.toggle("ativo", favoritado);
+        btnFav.textContent = favoritado ? "★ Favoritado" : "☆ Favoritar";
+        btnFav.dataset.id = id;
+
+        const info = notas[id];
+        const minhaNota = info && info.minha ? info.minha : 0;
+        document.querySelectorAll("#estrelas-usuario .btn-estrela").forEach(function (estrela) {
+            estrela.classList.toggle("preenchida", Number(estrela.dataset.nota) <= minhaNota);
+        });
+
+        const notaMedia = document.getElementById("nota-media");
+        notaMedia.textContent = info && info.total
+            ? "★ " + info.media.toFixed(1) + " — " + info.total + (info.total === 1 ? " avaliação" : " avaliações")
+            : "Sem avaliações ainda";
+
+        document.getElementById("avaliacao-dica").textContent = usuarioAtual
+            ? (minhaNota ? "Sua nota: " + minhaNota + " estrela(s). Clique para alterar." : "Clique nas estrelas para dar sua nota.")
+            : "Entre na sua conta para avaliar este tutorial.";
+    }
+
+    document.getElementById("btn-fav-modal").addEventListener("click", function () {
+        if (this.dataset.id) alternarFavorito(Number(this.dataset.id));
+    });
+
+    document.querySelectorAll("#estrelas-usuario .btn-estrela").forEach(function (estrela) {
+        estrela.addEventListener("click", function () {
+            if (modalAtual) avaliar(modalAtual, Number(estrela.dataset.nota));
+        });
+    });
+
+    const btnSohFavoritos = document.getElementById("btn-soh-favoritos");
+    btnSohFavoritos.addEventListener("click", function () {
+        if (!usuarioAtual) {
+            window.location.href = "conta.html";
+            return;
+        }
+        estado.sohFavoritos = !estado.sohFavoritos;
+        this.classList.toggle("ativo", estado.sohFavoritos);
+        if (estado.sohFavoritos) {
+            aplicarCategoria("todos");
+            this.classList.add("ativo");
+        }
+        renderizar();
+    });
+
+    /* Carrega favoritos e médias de notas do banco */
+    async function carregarFavoritosENotas() {
+        favoritos.clear();
+        Object.keys(notas).forEach(function (k) { delete notas[k]; });
+
+        const promessas = [];
+
+        promessas.push(
+            sb.from("avaliacoes").select("tutorial_id, nota, usuario_id")
+                .then(function (r) {
+                    if (r.error || !r.data) return;
+                    const temp = {};
+                    r.data.forEach(function (a) {
+                        if (!temp[a.tutorial_id]) temp[a.tutorial_id] = { soma: 0, total: 0, minha: 0 };
+                        temp[a.tutorial_id].soma += a.nota;
+                        temp[a.tutorial_id].total += 1;
+                        if (usuarioAtual && a.usuario_id === usuarioAtual.id) {
+                            temp[a.tutorial_id].minha = a.nota;
+                        }
+                    });
+                    Object.keys(temp).forEach(function (k) {
+                        notas[k] = {
+                            media: temp[k].soma / temp[k].total,
+                            total: temp[k].total,
+                            minha: temp[k].minha
+                        };
+                    });
+                })
+        );
+
+        if (usuarioAtual) {
+            promessas.push(
+                sb.from("favoritos").select("tutorial_id").eq("usuario_id", usuarioAtual.id)
+                    .then(function (r) {
+                        if (r.error || !r.data) return;
+                        r.data.forEach(function (f) { favoritos.add(f.tutorial_id); });
+                    })
+            );
+        }
+
+        await Promise.all(promessas);
+    }
+
+    /* Busca e categoria vindas da URL (tutoriais.html?busca=pia) */
+    const params = new URLSearchParams(window.location.search);
+    const buscaUrl = params.get("busca");
+    const categoriaUrl = params.get("categoria");
+
+    if (buscaUrl) {
+        estado.termo = buscaUrl;
+        campoBusca.value = buscaUrl;
+    }
+    if (categoriaUrl && ROTULO_CATEGORIA[categoriaUrl]) {
+        aplicarCategoria(categoriaUrl);
+    }
+
+    async function carregarDoBanco() {
+        try {
+            const resultado = await sb.from('tutoriais')
+                .select('id, titulo, descricao, dificuldade, tempo, alerta, icone, palavras_chave, categorias(chave), etapas(numero,texto), ferramentas(nome,ordem)')
+                .eq('status', 'publicado')
+                .order('id');
+
+            const dados = resultado.data;
+            if (resultado.error || !dados || dados.length === 0) {
+                return false;
+            }
+
+            TUTORIAIS.length = 0;
+            dados.forEach(function (t) {
+                TUTORIAIS.push({
+                    id: t.id,
+                    titulo: t.titulo,
+                    descricao: t.descricao,
+                    categoria: t.categorias.chave,
+                    nivel: t.dificuldade,
+                    tempo: t.tempo,
+                    alerta: t.alerta,
+                    icone: t.icone,
+                    palavras: t.palavras_chave,
+                    ferramentas: t.ferramentas
+                        .slice()
+                        .sort(function (a, b) { return a.ordem - b.ordem; })
+                        .map(function (f) { return f.nome; }),
+                    passos: t.etapas
+                        .slice()
+                        .sort(function (a, b) { return a.numero - b.numero; })
+                        .map(function (e) { return e.texto; })
+                });
+            });
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    carregarDoBanco().then(function () {
+        return carregarFavoritosENotas();
+    }).then(function () {
+        renderizar();
+        const btnSohFav = document.getElementById("btn-soh-favoritos");
+        if (btnSohFav) btnSohFav.hidden = !usuarioAtual;
+    });
 })();
+

@@ -270,7 +270,6 @@ body {
     background-color: var(--amarelo-manteiga);
 }
 
-/* Cartão Visual Direito */
 .hero-visual {
     display: flex;
     justify-content: center;
@@ -453,6 +452,12 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 18px;
+}
+
+.card-topo-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .card-icone {
@@ -865,5 +870,454 @@ body {
     .badge-flutuante {
         position: static;
         margin-top: 14px;
+    }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.rodape-site {
+    margin-top: auto;
+}
+
+/* =========================================================
+   ÁREA DO USUÁRIO (conta.html)
+   ========================================================= */
+.secao-conta {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 56px 7% 72px;
+    width: 100%;
+}
+
+.caixa-conta {
+    background-color: var(--creme-cartao);
+    border: 2px solid var(--escuro-editorial);
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 8px 8px 0 var(--escuro-editorial);
+}
+
+.abas-conta {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.aba-conta {
+    flex: 1;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--escuro-editorial);
+    background-color: var(--creme-fundo);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--escuro-editorial);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.aba-conta.ativo {
+    background-color: var(--escuro-editorial);
+    color: var(--creme-fundo);
+}
+
+.form-conta {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-form span {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.campo-form input {
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--escuro-editorial);
+    background-color: var(--creme-fundo);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--escuro-editorial);
+}
+
+.campo-form input:focus {
+    outline: none;
+    border-color: var(--terracota);
+    box-shadow: 3px 3px 0 var(--terracota);
+}
+
+.msg-form {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--escuro-editorial);
+}
+
+.msg-form.erro {
+    background-color: #FDECE4;
+    color: var(--terracota-escuro);
+}
+
+.msg-form.ok {
+    background-color: var(--menta-suave);
+    color: var(--escuro-editorial);
+}
+
+.titulo-conta {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    margin: 16px 0 4px;
+}
+
+.email-conta {
+    color: var(--texto-suave);
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.info-conta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.item-info {
+    background-color: var(--creme-fundo);
+    border: 1.5px solid var(--escuro-editorial);
+    border-radius: 14px;
+    padding: 16px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-info strong {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+}
+
+.item-info span {
+    font-size: 12px;
+    color: var(--texto-suave);
+    font-weight: 600;
+}
+
+.acoes-conta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.acoes-conta .btn-pilula {
+    flex: 1;
+    min-width: 160px;
+}
+
+.link-trocar-tela {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--borda-sutil);
+    font-size: 14.5px;
+    color: var(--texto-suave);
+}
+
+.link-trocar-tela a {
+    color: var(--terracota);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link-trocar-tela a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   PERFIL — topo com avatar e listas
+   ========================================================= */
+.perfil-topo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 22px;
+    border-bottom: 1.5px solid var(--borda-sutil);
+    margin-bottom: 22px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+.avatar-perfil {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: var(--terracota);
+    color: #FFFDF8;
+    border: 2px solid var(--escuro-editorial);
+    box-shadow: 4px 4px 0 var(--escuro-editorial);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.perfil-textos {
+    flex: 1;
+    min-width: 200px;
+}
+
+.perfil-textos .titulo-conta {
+    margin: 8px 0 2px;
+}
+
+.perfil-textos .email-conta {
+    margin-bottom: 0;
+}
+
+.selo-perfil {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--menta-suave);
+    border: 1.5px solid var(--escuro-editorial);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.selo-perfil.admin {
+    background-color: var(--amarelo-manteiga);
+}
+
+.bloco-lista {
+    margin-bottom: 22px;
+}
+
+.titulo-lista {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.lista-perfil {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.lista-perfil li a,
+.lista-perfil li span.item-conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--creme-fundo);
+    border: 1.5px solid var(--escuro-editorial);
+    border-radius: 12px;
+    padding: 11px 15px;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--escuro-editorial);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.lista-perfil li a:hover {
+    background-color: var(--amarelo-manteiga);
+    transform: translateX(4px);
+}
+
+.lista-perfil li a .seta-lista {
+    color: var(--terracota);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.lista-perfil .item-vazio {
+    background-color: transparent;
+    border: 1.5px dashed var(--borda-sutil);
+    color: var(--texto-suave);
+    font-size: 14px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.lista-perfil .icone-item {
+    flex-shrink: 0;
+    color: var(--verde-salvia);
+}
+
+/* =========================================================
+   FAVORITOS (cards e modal)
+   ========================================================= */
+.btn-favorito {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--escuro-editorial);
+    background-color: var(--creme-fundo);
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.btn-favorito:hover {
+    transform: scale(1.08);
+    background-color: var(--amarelo-manteiga);
+}
+
+.btn-favorito.ativo {
+    background-color: var(--amarelo-manteiga);
+    color: var(--terracota);
+}
+
+.btn-favorito-grande {
+    width: auto;
+    height: auto;
+    border-radius: 999px;
+    padding: 12px 22px;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    background-color: var(--creme-fundo);
+    flex-shrink: 0;
+}
+
+.btn-favorito-grande:hover {
+    background-color: var(--amarelo-manteiga);
+}
+
+.btn-favorito-grande.ativo {
+    background-color: var(--amarelo-manteiga);
+    color: var(--terracota);
+}
+
+/* Rodapé do modal: favoritar + concluir lado a lado */
+.modal-rodape {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    padding-top: 4px;
+}
+
+.modal-rodape .btn-verde-completo {
+    flex: 1;
+    width: auto;
+}
+
+/* =========================================================
+   AVALIAÇÃO POR ESTRELAS (modal)
+   ========================================================= */
+.bloco-avaliacao {
+    background-color: var(--creme-fundo);
+    border: 1.5px dashed var(--escuro-editorial);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.bloco-avaliacao h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.linha-estrelas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.estrelas {
+    display: flex;
+    gap: 4px;
+}
+
+.btn-estrela {
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--borda-sutil);
+    transition: transform 0.12s ease, color 0.12s ease;
+    padding: 0;
+}
+
+.btn-estrela:hover {
+    transform: scale(1.15);
+}
+
+.btn-estrela.preenchida {
+    color: var(--amarelo-manteiga);
+    text-shadow: 1px 1px 0 var(--escuro-editorial);
+}
+
+.nota-media {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--texto-suave);
+}
+
+.avaliacao-dica {
+    font-size: 12.5px;
+    color: var(--texto-suave);
+    margin-top: 8px;
+}
+
+/* Média das avaliações exibida no card */
+.nota-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--escuro-editorial);
+}
+
+.nota-card .estrela-mini {
+    color: var(--amarelo-manteiga);
+    text-shadow: 1px 1px 0 var(--escuro-editorial);
+}
+
+@media (max-width: 540px) {
+    .info-conta {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes-conta .btn-pilula {
+        width: 100%;
     }
 }
